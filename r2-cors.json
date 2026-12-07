@@ -2,7 +2,9 @@
   {
     "AllowedOrigins": [
       "http://localhost:3000",
-      "https://your-production-domain.com"
+      "https://www.makadverts.com",
+      "https://makadverts.com",
+      "https://mak-job-post.vercel.app"
     ],
     "AllowedMethods": ["GET", "PUT", "HEAD"],
     "AllowedHeaders": ["Content-Type", "Content-Length", "Content-Disposition"],
