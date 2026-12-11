@@ -1,13 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { Upload, X, FileImage } from "lucide-react";
+import { Eye, Upload, X, FileImage } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   UPLOAD_LIMITS,
   formatBytes,
+  publicUrlFromKey,
   type UploadKind,
 } from "@/lib/upload-limits";
 
@@ -16,6 +23,8 @@ interface FileUploaderProps {
   /** Hidden form field that will hold the uploaded R2 key. */
   name: string;
   defaultValue?: string;
+  /** Full CDN URL when the key alone is not enough on the client. */
+  defaultPublicUrl?: string;
   label?: string;
   helperText?: string;
   className?: string;
@@ -32,25 +41,52 @@ interface UploadState {
   error?: string;
 }
 
+function initialUploadState(
+  defaultValue?: string,
+  defaultPublicUrl?: string,
+): UploadState {
+  if (!defaultValue) {
+    return { status: "idle", progress: 0 };
+  }
+  return {
+    status: "done",
+    progress: 100,
+    key: defaultValue,
+    publicUrl: defaultPublicUrl ?? publicUrlFromKey(defaultValue),
+    fileName: "Uploaded file",
+  };
+}
+
 export function FileUploader({
   kind,
   name,
   defaultValue,
+  defaultPublicUrl,
   label,
   helperText,
   className,
   onUploaded,
 }: FileUploaderProps) {
-  const [state, setState] = React.useState<UploadState>({
-    status: defaultValue ? "done" : "idle",
-    progress: 0,
-    key: defaultValue,
-  });
+  const [state, setState] = React.useState<UploadState>(() =>
+    initialUploadState(defaultValue, defaultPublicUrl),
+  );
+  const [previewOpen, setPreviewOpen] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const limits = UPLOAD_LIMITS[kind];
 
+  const previewUrl = state.publicUrl;
+
+  function openPreview() {
+    if (!previewUrl) {
+      toast.error(
+        "Preview unavailable. Set NEXT_PUBLIC_R2_PUBLIC_BASE_URL to match your R2 public domain.",
+      );
+      return;
+    }
+    setPreviewOpen(true);
+  }
+
   async function handleFile(file: File) {
-    // Client-side validation: fail loudly *before* hitting the network.
     if (!limits.mime.test(file.type)) {
       const message = `Unsupported file type: ${file.type || "unknown"}. Allowed: ${limits.accept}.`;
       setState({ status: "error", progress: 0, error: message });
@@ -95,7 +131,6 @@ export function FileUploader({
       await new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("PUT", presign.uploadUrl);
-        // Only Content-Type is signable from the browser; Content-Length is forbidden on XHR.
         for (const [k, v] of Object.entries(presign.headers)) {
           if (k.toLowerCase() === "content-type") {
             xhr.setRequestHeader(k, v);
@@ -129,6 +164,11 @@ export function FileUploader({
     }
   }
 
+  const isPdf =
+    state.fileName?.toLowerCase().endsWith(".pdf") ||
+    previewUrl?.toLowerCase().includes(".pdf");
+  const isImagePreview = Boolean(previewUrl && !isPdf);
+
   return (
     <div className={cn("space-y-2", className)}>
       {label && (
@@ -145,7 +185,6 @@ export function FileUploader({
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (f) handleFile(f);
-          // Reset so picking the same file again still triggers onChange.
           e.target.value = "";
         }}
       />
@@ -155,15 +194,17 @@ export function FileUploader({
           type="button"
           onClick={() => inputRef.current?.click()}
           className={cn(
-            "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed p-6 text-sm transition",
+            "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed p-5 text-sm transition sm:p-6",
             state.status === "error"
               ? "border-destructive/60 text-destructive hover:border-destructive"
               : "text-muted-foreground hover:border-primary hover:text-foreground",
           )}
         >
           <span className="flex items-center gap-2">
-            <Upload className="size-4" />
-            Click to upload {kind === "payment" ? "payment screenshot" : kind}
+            <Upload className="size-4 shrink-0" />
+            <span className="text-center">
+              Click to upload {kind === "payment" ? "payment screenshot" : kind}
+            </span>
           </span>
           <span className="text-xs opacity-80">Max {limits.label}</span>
           {state.status === "error" && state.error && (
@@ -173,9 +214,9 @@ export function FileUploader({
           )}
         </button>
       ) : (
-        <div className="flex items-center gap-3 rounded-lg border p-3 text-sm">
-          <FileImage className="size-5 text-muted-foreground" />
-          <div className="flex-1">
+        <div className="flex items-center gap-2 rounded-lg border p-2.5 text-sm sm:gap-3 sm:p-3">
+          <FileImage className="size-5 shrink-0 text-muted-foreground" />
+          <div className="min-w-0 flex-1">
             <p className="line-clamp-1 font-medium">
               {state.fileName ?? "Uploaded"}
             </p>
@@ -191,16 +232,31 @@ export function FileUploader({
             )}
           </div>
           {state.status === "done" && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onClick={() => {
-                setState({ status: "idle", progress: 0 });
-              }}
-            >
-              <X className="size-4" />
-            </Button>
+            <div className="flex shrink-0 items-center gap-0.5">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-9"
+                onClick={openPreview}
+                aria-label="Preview uploaded file"
+                title="Preview"
+              >
+                <Eye className="size-4" />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-9"
+                aria-label="Remove upload"
+                onClick={() => {
+                  setState({ status: "idle", progress: 0 });
+                }}
+              >
+                <X className="size-4" />
+              </Button>
+            </div>
           )}
         </div>
       )}
@@ -208,6 +264,37 @@ export function FileUploader({
       {helperText && (
         <p className="text-xs text-muted-foreground">{helperText}</p>
       )}
+
+      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
+        <DialogContent className="max-w-[min(100vw-1.5rem,42rem)] gap-3 p-4 sm:p-6">
+          <DialogHeader>
+            <DialogTitle className="text-base">
+              {state.fileName ?? "Preview"}
+            </DialogTitle>
+          </DialogHeader>
+          {previewUrl ? (
+            isImagePreview ? (
+              // eslint-disable-next-line @next/next/no-img-element -- user-uploaded R2 URL
+              <img
+                src={previewUrl}
+                alt={state.fileName ?? "Uploaded file"}
+                className="max-h-[min(70dvh,32rem)] w-full rounded-lg object-contain"
+              />
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                <a
+                  href={previewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Open file in a new tab
+                </a>
+              </p>
+            )
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -98,7 +98,7 @@ export function HeroSection({
 	const tn = useTranslations("nav");
 
 	return (
-		<section className="relative isolate min-h-[90vh] overflow-hidden bg-[#fff9eb] text-stone-900 dark:bg-background dark:text-foreground">
+		<section className="relative isolate min-h-0 overflow-x-hidden bg-[#fff9eb] text-stone-900 sm:min-h-[90vh] dark:bg-background dark:text-foreground">
 			{/* Soft warm wash, cream in light, amber glow on dark */}
 			<div
 				aria-hidden
@@ -144,8 +144,8 @@ export function HeroSection({
 				transition={{ duration: 13, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
 			/>
 
-			<div className="container relative mx-auto flex min-h-[85vh] flex-col justify-center px-4 pb-8 pt-24 md:pt-28">
-				<div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-10">
+			<div className="container relative mx-auto flex min-h-0 flex-col justify-center px-3 pb-6 pt-20 sm:min-h-[85vh] sm:px-4 sm:pb-8 sm:pt-24 md:pt-28">
+				<div className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-10">
 					<div className="relative z-10 text-center lg:text-left">
 						<motion.span
 							custom={0}
@@ -163,7 +163,7 @@ export function HeroSection({
 							variants={fadeUp}
 							initial="hidden"
 							animate="show"
-							className="mt-7 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-stone-900 dark:text-foreground md:text-6xl lg:text-[4rem]"
+							className="mt-5 text-balance text-3xl font-bold leading-[1.08] tracking-tight text-stone-900 sm:mt-7 sm:text-4xl dark:text-foreground md:text-6xl lg:text-[4rem]"
 						>
 							<motion.span
 								className="bg-linear-to-r from-amber-700 via-yellow-600 to-amber-500 bg-clip-text text-transparent dark:from-primary dark:via-amber-300 dark:to-yellow-500"
@@ -184,7 +184,7 @@ export function HeroSection({
 							variants={fadeUp}
 							initial="hidden"
 							animate="show"
-							className="mx-auto mt-6 max-w-lg text-pretty text-lg leading-relaxed text-stone-600 dark:text-muted-foreground lg:mx-0"
+							className="mx-auto mt-4 max-w-lg text-pretty text-base leading-relaxed text-stone-600 sm:mt-6 sm:text-lg dark:text-muted-foreground lg:mx-0"
 						>
 							{t("subheadline")}
 						</motion.p>
@@ -194,16 +194,17 @@ export function HeroSection({
 							variants={fadeUp}
 							initial="hidden"
 							animate="show"
-							className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
+							className="mt-8 flex w-full flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start"
 						>
 							<motion.div
+								className="w-full sm:w-auto"
 								whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(120,90,20,0.25)" }}
 								whileTap={{ scale: 0.97 }}
 							>
 								<Button
 									asChild
 									size="lg"
-									className="h-14 rounded-full bg-brand-deep px-12 text-base font-bold text-white shadow-xl shadow-amber-900/20 hover:bg-brand-deep/90 dark:bg-primary dark:text-primary-foreground dark:shadow-primary/20 dark:hover:bg-primary/90"
+									className="h-12 w-full rounded-full bg-brand-deep px-8 text-base font-bold text-white shadow-xl shadow-amber-900/20 hover:bg-brand-deep/90 sm:h-14 sm:w-auto sm:px-12 dark:bg-primary dark:text-primary-foreground dark:shadow-primary/20 dark:hover:bg-primary/90"
 								>
 									<Link href="/jobs">{t("getStarted")}</Link>
 								</Button>
@@ -211,7 +212,7 @@ export function HeroSection({
 							<Button
 								asChild
 								variant="ghost"
-								className="h-12 text-stone-700 hover:bg-amber-100/80 hover:text-stone-900 dark:text-muted-foreground dark:hover:bg-accent dark:hover:text-foreground"
+								className="h-11 w-full text-stone-700 hover:bg-amber-100/80 hover:text-stone-900 sm:h-12 sm:w-auto dark:text-muted-foreground dark:hover:bg-accent dark:hover:text-foreground"
 							>
 								<Link href="/post/new">
 									{tn("postJob")} <ArrowRight className="size-4" />

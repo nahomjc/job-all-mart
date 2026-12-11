@@ -543,10 +543,11 @@ export function JobForm({ categories, flow = "dashboard" }: JobFormProps) {
 				</div>
 			)}
 
-			<div className="flex justify-between gap-2 border-t pt-4">
+			<div className="flex flex-col-reverse gap-2 border-t pt-4 sm:flex-row sm:justify-between">
 				<Button
 					type="button"
 					variant="outline"
+					className="h-11 w-full sm:w-auto"
 					onClick={() => {
 						if (stepIndex !== 0) {
 							goBack();
@@ -562,7 +563,11 @@ export function JobForm({ categories, flow = "dashboard" }: JobFormProps) {
 					{stepIndex === 0 ? tc("cancel") : tc("back")}
 				</Button>
 				{isReviewStep ? (
-					<Button type="submit" disabled={pending || !reviewData}>
+					<Button
+						type="submit"
+						className="h-11 w-full sm:w-auto"
+						disabled={pending || !reviewData}
+					>
 						{pending
 							? locale === "am"
 								? "በማስቀመጥ ላይ..."
@@ -576,7 +581,11 @@ export function JobForm({ categories, flow = "dashboard" }: JobFormProps) {
 									: "Submit & continue to payment"}
 					</Button>
 				) : (
-					<Button type="button" onClick={goNext}>
+					<Button
+						type="button"
+						className="h-11 w-full sm:w-auto"
+						onClick={goNext}
+					>
 						{tc("continue")}
 					</Button>
 				)}

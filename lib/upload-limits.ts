@@ -44,3 +44,11 @@ export function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+/** Client-only: build a public CDN URL when `NEXT_PUBLIC_R2_PUBLIC_BASE_URL` is set. */
+export function publicUrlFromKey(key: string | undefined): string | undefined {
+  if (!key) return undefined;
+  const base = process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL?.replace(/\/$/, "");
+  if (!base) return undefined;
+  return `${base}/${key}`;
+}

@@ -84,9 +84,9 @@ export async function Navbar() {
 							<>
 								<Button
 									asChild
-									variant="ghost"
+									variant="outline"
 									size="sm"
-									className="hidden rounded-full text-black hover:bg-black/5 dark:text-white dark:hover:bg-white/10 dark:hover:text-white sm:inline-flex"
+									className="h-9 shrink-0 rounded-full border-border/80 px-3 text-xs font-semibold text-black hover:bg-black/5 sm:h-8 sm:px-4 sm:text-sm dark:text-white dark:hover:bg-white/10"
 								>
 									<Link href="/login">{t("signIn")}</Link>
 								</Button>

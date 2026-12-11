@@ -484,10 +484,11 @@ export function PaymentForm({
 				</div>
 			)}
 
-			<div className="flex justify-between gap-2 border-t pt-4">
+			<div className="flex flex-col-reverse gap-2 border-t pt-4 sm:flex-row sm:justify-between">
 				<Button
 					type="button"
 					variant="outline"
+					className="h-11 w-full sm:w-auto"
 					onClick={() => {
 						if (!isSingle && stepIndex !== 0) {
 							goBack();
@@ -503,11 +504,19 @@ export function PaymentForm({
 					{isSingle || stepIndex === 0 ? tc("cancel") : tc("back")}
 				</Button>
 				{isLastStep ? (
-					<Button type="submit" disabled={pending}>
+					<Button
+						type="submit"
+						className="h-11 w-full sm:w-auto"
+						disabled={pending}
+					>
 						{pending ? tp("submitting") : tp("submitPayment")}
 					</Button>
 				) : (
-					<Button type="button" onClick={goNext}>
+					<Button
+						type="button"
+						className="h-11 w-full sm:w-auto"
+						onClick={goNext}
+					>
 						{tc("continue")}
 					</Button>
 				)}

@@ -22,13 +22,13 @@ export default async function SimplePostJobPage(props: {
 	const categories = await categoryRepo.list();
 
 	return (
-		<div className="container mx-auto max-w-6xl px-4 pb-16 pt-28">
-			<div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-				<div>
-					<p className="text-sm font-semibold uppercase tracking-wider text-primary">
+		<div className="container mx-auto max-w-6xl px-3 pb-12 pt-28 sm:px-4 sm:pb-16 sm:pt-32">
+			<div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+				<div className="min-w-0">
+					<p className="text-xs font-semibold uppercase tracking-wider text-primary sm:text-sm">
 						{locale === "am" ? "ፈጣን የስራ ማስታወቂያ" : "Quick post"}
 					</p>
-					<h1 className="mt-1 text-3xl font-bold tracking-tight">
+					<h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
 						{tj("postTitle")}
 					</h1>
 					<p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -47,7 +47,7 @@ export default async function SimplePostJobPage(props: {
 				</div>
 			</div>
 
-			<div className="rounded-2xl border bg-card p-5 sm:p-8 lg:p-10">
+			<div className="rounded-2xl border bg-card p-4 sm:p-8 lg:p-10">
 				<JobForm
 					categories={categories.map((c) => ({ id: c.id, name: c.name }))}
 					flow="simple"

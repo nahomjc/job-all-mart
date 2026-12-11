@@ -46,7 +46,7 @@ export function HeroPhoneMockup({ appName }: HeroPhoneMockupProps) {
 	const reduceMotion = useReducedMotion();
 
 	return (
-		<div className="relative mx-auto h-[min(560px,72vh)] w-full max-w-[460px] lg:h-[580px] lg:max-w-none">
+		<div className="relative mx-auto h-[min(480px,62vh)] w-full max-w-[min(100%,460px)] overflow-hidden sm:h-[min(560px,72vh)] lg:h-[580px] lg:max-w-none">
 			{/* Glow ring */}
 			<motion.div
 				animate={
@@ -165,7 +165,7 @@ export function HeroPhoneMockup({ appName }: HeroPhoneMockupProps) {
 				delay={0.2}
 				reduceMotion={!!reduceMotion}
 				initial={{ opacity: 0, y: 24, x: 20 }}
-				className="absolute right-0 top-[16%] z-20 sm:right-2"
+				className="absolute right-0 top-[16%] z-20 max-sm:hidden sm:right-2"
 			>
 				<div className="flex items-center gap-3 rounded-2xl border border-white/40 bg-white px-4 py-3.5 text-foreground shadow-2xl shadow-black/20">
 					<div
@@ -188,7 +188,7 @@ export function HeroPhoneMockup({ appName }: HeroPhoneMockupProps) {
 				delay={0}
 				reduceMotion={!!reduceMotion}
 				initial={{ opacity: 0, x: -28 }}
-				className="absolute left-0 top-[6%] z-20 sm:-left-6"
+				className="absolute left-0 top-[6%] z-20 max-sm:hidden sm:-left-6"
 			>
 				<div className="flex items-center gap-2.5 rounded-2xl border border-white/25 bg-white/95 px-3.5 py-2.5 text-foreground shadow-xl backdrop-blur">
 					<span className="flex size-10 items-center justify-center rounded-xl bg-linear-to-br from-pink-100 to-rose-100 text-rose-600">
@@ -205,7 +205,7 @@ export function HeroPhoneMockup({ appName }: HeroPhoneMockupProps) {
 				delay={0.35}
 				reduceMotion={!!reduceMotion}
 				initial={{ opacity: 0, y: 24 }}
-				className="absolute bottom-[10%] left-2 z-20 sm:-left-2"
+				className="absolute bottom-[10%] left-2 z-20 max-sm:hidden sm:-left-2"
 			>
 				<div className="rounded-2xl border border-amber-400/30 bg-amber-950/80 px-4 py-2.5 text-white shadow-xl backdrop-blur">
 					<p className="text-[10px] text-amber-200">Verified posts</p>

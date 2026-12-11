@@ -105,7 +105,7 @@ function AccountScene({
 	t: HomeT;
 }) {
 	return (
-		<div className="relative w-full max-w-[300px]">
+		<div className="relative w-full max-w-[min(300px,100%)]">
 			<div className="overflow-hidden rounded-2xl border border-white/12 bg-black/35 p-5 shadow-2xl shadow-black/40 backdrop-blur-sm">
 				<p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
 					{t("animSignUp")}
@@ -201,7 +201,7 @@ function DetailsScene({
 	];
 
 	return (
-		<div className="relative w-full max-w-[300px] overflow-hidden rounded-2xl border border-white/12 bg-black/35 p-4 shadow-2xl shadow-black/40 backdrop-blur-sm">
+		<div className="relative w-full max-w-[min(300px,100%)] overflow-hidden rounded-2xl border border-white/12 bg-black/35 p-4 shadow-2xl shadow-black/40 backdrop-blur-sm">
 			<div className="mb-3 flex items-center gap-1.5">
 				<span className="size-2 rounded-full bg-rose-400/80" />
 				<span className="size-2 rounded-full bg-amber-300/80" />
@@ -286,7 +286,7 @@ function PaymentScene({
 	t: HomeT;
 }) {
 	return (
-		<div className="relative w-full max-w-[300px] rounded-2xl border border-white/12 bg-black/35 p-4 shadow-2xl shadow-black/40 backdrop-blur-sm">
+		<div className="relative w-full max-w-[min(300px,100%)] rounded-2xl border border-white/12 bg-black/35 p-4 shadow-2xl shadow-black/40 backdrop-blur-sm">
 			<p className="text-[10px] font-medium uppercase tracking-wider text-white/40">
 				{t("animPendingPayment")}
 			</p>
@@ -368,7 +368,7 @@ function ReviewScene({
 	];
 
 	return (
-		<div className="relative w-full max-w-[300px]">
+		<div className="relative w-full max-w-[min(300px,100%)]">
 			{!reduce && (
 				<motion.span
 					aria-hidden
@@ -462,7 +462,7 @@ function LiveScene({
 	t: HomeT;
 }) {
 	return (
-		<div className="relative w-full max-w-[320px]">
+		<div className="relative w-full max-w-[min(320px,100%)]">
 			{!reduce &&
 				[0, 1, 2].map((i) => (
 					<motion.span
@@ -548,7 +548,7 @@ function StepVisual({
 	const t = useTranslations("home");
 
 	return (
-		<div className="relative flex h-full min-h-[280px] items-center justify-center overflow-hidden bg-brand-deep p-5 sm:min-h-[340px] sm:p-6 md:min-h-[380px]">
+		<div className="relative flex h-full min-h-[240px] items-center justify-center overflow-hidden bg-brand-deep p-3 sm:min-h-[340px] sm:p-6 md:min-h-[380px]">
 			<StageGlow reduce={reduce} />
 
 			<AnimatePresence mode="wait">
@@ -559,7 +559,7 @@ function StepVisual({
 					animate="animate"
 					exit="exit"
 					transition={{ duration: 0.45, ease: EASE }}
-					className="relative z-10 flex w-full justify-center"
+					className="relative z-10 flex w-full max-w-full justify-center px-1"
 				>
 					{stepId === "account" && (
 						<AccountScene reduce={reduce} t={t as HomeT} />
@@ -619,7 +619,8 @@ export function JobPostStepsSection() {
 
 	return (
 		<MotionSection
-			className="relative border-b bg-background pt-8 pb-14 sm:pt-10 sm:pb-20 md:pt-14 md:pb-28"
+			id="how-to-post"
+			className="relative scroll-mt-28 border-b bg-background pt-24 pb-14 sm:pt-28 sm:pb-20 md:pb-28"
 			delay={0}
 		>
 			<div
@@ -629,7 +630,7 @@ export function JobPostStepsSection() {
 
 			<div
 				ref={sectionRef}
-				className="container relative mx-auto max-w-6xl px-4 sm:px-6"
+				className="container relative mx-auto max-w-6xl overflow-x-hidden px-3 sm:px-6"
 			>
 				<motion.div
 					initial={{ opacity: 0, y: 24 }}
@@ -649,7 +650,7 @@ export function JobPostStepsSection() {
 					</p>
 				</motion.div>
 
-				<div className="grid overflow-hidden rounded-2xl border border-border/60 bg-card shadow-xl shadow-black/5 sm:rounded-[1.75rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:rounded-[2rem]">
+				<div className="grid min-w-0 overflow-hidden rounded-2xl border border-border/60 bg-card shadow-xl shadow-black/5 sm:rounded-[1.75rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:rounded-[2rem]">
 					<div className="relative order-1 border-b lg:order-2 lg:border-b-0">
 						<div className="relative">
 							<div className="flex items-center gap-2.5 border-b border-white/10 bg-brand-deep px-3 py-2.5 sm:px-5 sm:py-3">
@@ -684,7 +685,7 @@ export function JobPostStepsSection() {
 					</div>
 
 					<div className="order-2 min-w-0 p-4 sm:p-5 md:p-6 lg:order-1 lg:max-h-[560px] lg:overflow-y-auto lg:border-r">
-						<div className="mb-3 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+						<div className="mb-3 flex gap-1.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
 							{STEPS.map((s, i) => {
 								const isActive = i === active;
 								return (
@@ -698,28 +699,23 @@ export function JobPostStepsSection() {
 											title: t(s.titleKey),
 										})}
 										className={cn(
-											"flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors",
+											"flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-colors",
 											isActive
 												? "bg-primary text-primary-foreground shadow-sm shadow-primary/25"
 												: "bg-muted text-muted-foreground",
 										)}
 									>
-										<span className="tabular-nums">{s.number}</span>
-										{isActive ? (
-											<span className="max-w-[9.5rem] truncate">
-												{t(s.titleKey)}
-											</span>
-										) : null}
+										{s.number}
 									</button>
 								);
 							})}
 						</div>
 
-						<div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
+						<div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 							<p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground sm:text-xs">
 								{t("stepsOf", { current: active + 1, total: STEPS.length })}
 							</p>
-							<div className="flex min-w-0 flex-1 items-center gap-2">
+							<div className="flex min-w-0 items-center gap-2 sm:flex-1 sm:justify-end">
 								{!reduceMotion && (
 									<motion.span
 										key={active}
