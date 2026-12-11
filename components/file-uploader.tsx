@@ -95,8 +95,11 @@ export function FileUploader({
       await new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("PUT", presign.uploadUrl);
+        // Only Content-Type is signable from the browser; Content-Length is forbidden on XHR.
         for (const [k, v] of Object.entries(presign.headers)) {
-          xhr.setRequestHeader(k, v);
+          if (k.toLowerCase() === "content-type") {
+            xhr.setRequestHeader(k, v);
+          }
         }
         xhr.upload.onprogress = (e) => {
           if (e.lengthComputable) {

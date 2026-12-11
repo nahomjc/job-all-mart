@@ -76,15 +76,20 @@ export async function createPresignedUpload(
 
   const ext = mimeToExt(contentType);
   const key = `${kind}/${userId}/${Date.now()}-${randomUUID()}${ext}`;
+  // Size is enforced above; do not bind Content-Length into the presigned URL.
+  // Browsers forbid setting Content-Length on XHR — a signed content-length
+  // header causes signature mismatch → 401 from R2.
   const command = new PutObjectCommand({
     Bucket: env.R2_BUCKET,
     Key: key,
     ContentType: contentType,
-    ContentLength: contentLength,
   });
 
   const expiresInSeconds = 60 * 5; // 5 minutes
-  const uploadUrl = await getSignedUrl(s3(), command, { expiresIn: expiresInSeconds });
+  const uploadUrl = await getSignedUrl(s3(), command, {
+    expiresIn: expiresInSeconds,
+    signableHeaders: new Set(["content-type"]),
+  });
 
   return {
     uploadUrl,
@@ -93,7 +98,6 @@ export async function createPresignedUpload(
     expiresInSeconds,
     headers: {
       "Content-Type": contentType,
-      "Content-Length": String(contentLength),
     },
   };
 }
